@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brain Health Burnout Simulation</title>
+
+<style>
+
+body{
+margin:0;
+padding:0;
+font-family:Arial, Helvetica, sans-serif;
+background:#111;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+text-align:center;
+}
+
+#game{
+width:90%;
+max-width:900px;
+}
+
+h1{
+font-size:48px;
+margin-bottom:20px;
+}
+
+#score{
+font-size:26px;
+margin-bottom:30px;
+}
+
+#question{
+font-size:30px;
+margin-bottom:25px;
+}
+
+button{
+width:100%;
+padding:18px;
+margin:10px 0;
+font-size:20px;
+background:#333;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+button:hover{
+background:#555;
+}
+
+#result{
+margin-top:30px;
+font-size:28px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="game">
+
+<h1>Brain Health Simulation</h1>
+
+<div id="score">Brain Health Score: 100</div>
+
+<div id="question"></div>
+
+<div id="choices"></div>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+let score = 100;
+let current = 0;
+
+const scenarios = [
+
+{
+q:"Monday Morning: You stayed up late finishing homework. How much sleep did you get?",
+choices:[
+{text:"8 hours of sleep",points:10},
+{text:"6 hours of sleep",points:-5},
+{text:"4 hours and caffeine",points:-15}
+]
+},
+
+{
+q:"During first period you feel extremely tired.",
+choices:[
+{text:"Drink water and stretch",points:5},
+{text:"Drink a large coffee",points:-5},
+{text:"Skip breakfast",points:-10}
+]
+},
+
+{
+q:"You have three big tests coming up this week.",
+choices:[
+{text:"Create a study schedule",points:10},
+{text:"Study randomly when stressed",points:-5},
+{text:"Procrastinate until the night before",points:-15}
+]
+},
+
+{
+q:"Lunch time arrives.",
+choices:[
+{text:"Eat a balanced meal with protein and fruit",points:10},
+{text:"Fast food and soda",points:-5},
+{text:"Skip lunch completely",points:-10}
+]
+},
+
+{
+q:"After school you feel overwhelmed.",
+choices:[
+{text:"Exercise or take a walk",points:10},
+{text:"Play video games for hours",points:-5},
+{text:"Start homework immediately with no breaks",points:-10}
+]
+},
+
+{
+q:"Evening study session begins.",
+choices:[
+{text:"Study with 10 minute breaks",points:10},
+{text:"Study nonstop for hours",points:-10},
+{text:"Scroll social media while studying",points:-5}
+]
+},
+
+{
+q:"You start feeling stressed and mentally drained.",
+choices:[
+{text:"Take a short mental break",points:10},
+{text:"Ignore stress and continue working",points:-10},
+{text:"Drink an energy drink",points:-5}
+]
+},
+
+{
+q:"Bedtime approaches and you still have work left.",
+choices:[
+{text:"Stop screens and go to sleep",points:10},
+{text:"Use phone in bed before sleeping",points:-10},
+{text:"Stay up until 2 AM finishing work",points:-20}
+]
+},
+
+{
+q:"Midweek burnout starts building.",
+choices:[
+{text:"Talk with friends or relax",points:10},
+{text:"Push through stress alone",points:-10},
+{text:"Consume multiple caffeinated drinks",points:-5}
+]
+},
+
+{
+q:"The weekend arrives.",
+choices:[
+{text:"Recover with sleep and relaxation",points:15},
+{text:"Stay up all night gaming",points:-15},
+{text:"Work nonstop without rest",points:-10}
+]
+}
+
+];
+
+function showScenario(){
+
+if(current >= scenarios.length){
+finishSimulation();
+return;
+}
+
+let s = scenarios[current];
+
+document.getElementById("question").innerText = s.q;
+
+let buttons = "";
+
+s.choices.forEach(choice=>{
+buttons += `<button onclick="choose(${choice.points})">${choice.text}</button>`;
+});
+
+document.getElementById("choices").innerHTML = buttons;
+
+}
+
+function choose(points){
+
+score += points;
+
+document.getElementById("score").innerText = "Brain Health Score: " + score;
+
+current++;
+
+showScenario();
+
+}
+
+function finishSimulation(){
+
+let message="";
+
+if(score >= 120){
+message="Optimal Brain Health. Your habits support strong cognitive performance and recovery.";
+}
+else if(score >= 90){
+message="Moderate Stress Level. Your brain is functioning well but better sleep and stress management could help.";
+}
+else if(score >= 60){
+message="High Burnout Risk. Your sleep and stress habits are negatively affecting brain health.";
+}
+else{
+message="Severe Burnout Risk. Chronic sleep deprivation and stress detected.";
+}
+
+document.getElementById("question").innerText="Simulation Complete";
+
+document.getElementById("choices").innerHTML="";
+
+document.getElementById("result").innerText=message;
+
+}
+
+showScenario();
+
+</script>
+
+</body>
+
+</html>
